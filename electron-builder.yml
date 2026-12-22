@@ -1,0 +1,43 @@
+appId: com.ojogos.reborn
+productName: O Jogos Reborn
+copyright: Projeto de preservação sem fins comerciais
+directories:
+  output: dist/desktop
+  buildResources: build
+files:
+  - index.html
+  - 404.html
+  - manifest.webmanifest
+  - sw.js
+  - robots.txt
+  - jogo/**/*
+  - jogos/**/*
+  - busca/**/*
+  - favoritos/**/*
+  - recentes/**/*
+  - sobre/**/*
+  - assets/**/*
+  - data/**/*
+  - desktop/**/*
+win:
+  icon: build/icon.ico
+  target:
+    - target: portable
+      arch: [x64]
+    - target: nsis
+      arch: [x64]
+portable:
+  artifactName: OJogosReborn-portable-${version}.exe
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: O Jogos Reborn
+  artifactName: OJogosReborn-setup-${version}.exe
+linux:
+  icon: build/icon.png
+  category: Game
+  target: [AppImage]
+mac:
+  icon: build/icon.png
+  category: public.app-category.games

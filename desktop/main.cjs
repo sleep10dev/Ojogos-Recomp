@@ -50,7 +50,7 @@ async function createWindow() {
     backgroundColor: "#ffffff",
     autoHideMenuBar: true,
     title: "O Jogos Reborn",
-    icon: path.join(ROOT, "assets", "img", "icon-512.png"),
+    icon: path.join(ROOT, "build", "icon.ico"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,

@@ -36,8 +36,9 @@ O site é 100% estático e pode ser publicado em qualquer hospedagem (Apache, Ng
 ### Desktop
 
 ```bash
-npm i -D electron
-npm run desktop
+npm i -D electron electron-builder
+npm run desktop          # abre a janela
+npm run dist:desktop     # gera o instalador/portátil .exe com ícone
 ```
 
 A janela abre o mesmo site servido por um servidor interno em `127.0.0.1` (arquivo `desktop/main.cjs`).
@@ -45,6 +46,16 @@ A janela abre o mesmo site servido por um servidor interno em `127.0.0.1` (arqui
 ### Android
 
 A arquitetura é compatível com empacotamentos WebView (Capacitor/Cordova): todo o site usa caminhos relativos, sem servidor de aplicação, com `manifest.webmanifest` e service worker prontos para PWA (instalável pelo navegador do Android).
+
+Os ícones do APK já estão gerados em `android/app/src/main/res/` (mipmaps + adaptive icon). Veja [android/README.md](android/README.md) para os comandos de empacotamento.
+
+### Ícones
+
+O `.ico` do EXE (`build/icon.ico`, 16→256 px) e os ícones do APK/PWA saem de uma única imagem:
+
+```bash
+npm run icons -- "caminho\icone.png"
+```
 
 ## Funcionalidades
 

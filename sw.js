@@ -1,13 +1,14 @@
 /* Service worker — cache do site, catálogo e capas para uso offline */
 
-const VERSION = "ojogos-v1";
+const VERSION = "ojogos-v2";
 const SHELL = [
   "./",
   "./index.html",
   "./assets/css/app.css",
   "./assets/js/core.js",
   "./assets/js/home.js",
-  "./assets/img/favicon.svg",
+  "./assets/img/favicon.ico",
+  "./assets/icons/icon-192.png",
   "./data/home.json",
   "./data/categories.json",
 ];

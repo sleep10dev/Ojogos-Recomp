@@ -4,6 +4,7 @@
   "private": true,
   "description": "Reconstrução e preservação do portal ojogos.com.br — catálogo, categorias e jogos HTML5 no navegador.",
   "type": "module",
+  "main": "desktop/main.cjs",
   "scripts": {
     "start": "node tools/serve.mjs 4181",
     "build": "node _build/build.mjs",
@@ -12,8 +13,18 @@
     "crawl:cats": "node _build/crawl.mjs cats",
     "crawl:ranks": "node _build/crawl.mjs rankings",
     "fetch:images": "node tools/fetch-images.mjs",
-    "desktop": "node desktop/main.cjs"
+    "icons": "node _build/make-icons.mjs",
+    "desktop": "node desktop/main.cjs",
+    "dist:desktop": "electron-builder --win --config electron-builder.yml",
+    "pack:android": "npx cap sync android",
+    "test": "node _build/test.mjs"
   },
-  "keywords": ["jogos", "ojogos", "preservacao", "html5", "games"],
+  "keywords": [
+    "jogos",
+    "ojogos",
+    "preservacao",
+    "html5",
+    "games"
+  ],
   "license": "MIT"
 }

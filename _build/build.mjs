@@ -402,7 +402,10 @@ const shell = ({ root, title, description, bodyAttrs = "", content, scripts = []
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="O Jogos Reborn">
 ${image ? `<meta property="og:image" content="${esc(image)}">` : ""}
-<link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${root}assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="${root}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="${root}assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="${root}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="${root}manifest.webmanifest">
 <link rel="preload" href="${root}assets/fonts/dosis-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/app.css">
