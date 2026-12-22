@@ -92,6 +92,16 @@ Marcas, jogos e demais conteúdos originais pertencem aos seus respectivos propr
 
 O projeto tem como finalidade preservar a organização e a acessibilidade de um portal histórico de jogos online.
 
+# Downloads
+
+Os aplicativos prontos são publicados em Releases:
+
+Android: OJogosReborn.apk (Android 6.0+, site completo embutido)
+
+Windows: OJogosReborn-setup-1.0.0.exe (instalador) e OJogosReborn-portable-1.0.0.exe (portátil)
+
+Cada arquivo tem seu hash no SHA256SUMS.txt da mesma release.
+
 # Como executar
 
 Na web, com um servidor local: `npm start` e abra http://127.0.0.1:4181/
