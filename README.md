@@ -1,148 +1,131 @@
 # O Jogos Reborn
 
-Reconstrução independente e de código aberto do portal **O Jogos** (`ojogos.com.br`), feita para preservar o catálogo, a organização das categorias e a experiência de navegação de um dos portais de jogos mais tradicionais do Brasil.
+O Jogos Reborn é um projeto independente e de código aberto que busca preservar a experiência do clássico portal brasileiro O Jogos.
 
-O site é estático: HTML, CSS e JavaScript puros, sem rastreadores, sem jQuery, sem frameworks e sem build obrigatório. Os jogos são executados a partir do embed oficial do provedor original (GameDistribution/Azerion), exatamente como no site de origem.
+O projeto reconstrói a estrutura original do site, mantendo seu catálogo de jogos, categorias e identidade visual, com uma interface moderna, responsiva e compatível com diferentes dispositivos.
 
-![Página inicial do O Jogos Reborn](docs/screenshot-home.png)
 
-| Categoria | Página de jogo | Celular |
-|---|---|---|
-| ![Categoria](docs/screenshot-category.png) | ![Jogo](docs/screenshot-game.png) | ![Mobile](docs/screenshot-mobile.png) |
 
-## Números
+# Sobre o projeto
 
-| | |
-|---|---|
-| Jogos catalogados | **5.767** |
-| Categorias | **424** |
-| Grupos de categorias | 16 |
-| Páginas estáticas geradas | **6.198** |
-| Jogos com player incorporado | **5.765** (99,97%) |
-| Dependências de produção | **0** |
+O objetivo é preservar parte da história dos jogos online no Brasil, mantendo o acesso organizado a milhares de jogos que fizeram parte da experiência de muitos jogadores.
 
-## Como jogar
+O site foi desenvolvido com HTML, CSS e JavaScript, sem dependências de produção ou frameworks. Os jogos são carregados diretamente dos provedores oficiais, sem redistribuição dos arquivos originais.
 
-### Na web (pasta do site)
+Números do projeto
 
-```bash
-npm start            # http://127.0.0.1:4181/
+Estatística
+
+Quantidade
+
+Jogos catalogados
+
+5.767
+
+Categorias
+
+424
+
+Grupos de categorias
+
+16
+
+Páginas geradas
+
+6.198
+
+Jogos com player integrado
+
+5.765
+
+Dependências de produção
+
+0
+
+# Funcionalidades
+
+Catálogo com milhares de jogos, descrições e capas.
+
+424 categorias organizadas em 16 grupos.
+
+Página inicial inspirada no portal original.
+
+Busca rápida com filtros por categoria.
+
+Sistema de favoritos e histórico de jogos.
+
+Páginas individuais para cada jogo.
+
+Jogos relacionados e informações detalhadas.
+
+Interface responsiva para computadores, tablets e celulares.
+
+Suporte a instalação como aplicativo (PWA).
+
+Recursos de navegação offline após o primeiro carregamento.
+
+Carregamento otimizado para melhor desempenho.
+
+Compatibilidade
+
+O projeto foi desenvolvido para funcionar em diferentes plataformas:
+
+Windows
+
+Linux
+
+macOS
+
+Android
+
+iOS
+
+Também possui suporte a navegadores modernos e pode ser utilizado como aplicativo desktop por meio do Electron.
+
+# Preservação e direitos autorais
+
+O Jogos Reborn é um projeto independente, sem fins comerciais e sem afiliação oficial com a Azerion, GameDistribution ou os desenvolvedores dos jogos.
+
+Os arquivos originais dos jogos não são redistribuídos. A execução acontece por meio dos players e embeds disponibilizados pelos respectivos provedores.
+
+Marcas, jogos e demais conteúdos originais pertencem aos seus respectivos proprietários.
+
+O projeto tem como finalidade preservar a organização e a acessibilidade de um portal histórico de jogos online.
+
+# Como executar
+
+Na web, com um servidor local: `npm start` e abra http://127.0.0.1:4181/
+
+No Windows, basta abrir `Iniciar O Jogos.bat` (ou `./iniciar-o-jogos.sh` no Linux/macOS).
+
+Desktop (Electron):
+
 ```
-
-Ou simplesmente abra `Iniciar O Jogos.bat` (Windows) / `./iniciar-o-jogos.sh` (Linux/macOS).
-
-O site é 100% estático e pode ser publicado em qualquer hospedagem (Apache, Nginx, Netlify, Cloudflare Pages, GitHub Pages). Um servidor local é necessário apenas porque a busca e o catálogo são carregados via `fetch`.
-
-### Desktop
-
-```bash
 npm i -D electron electron-builder
-npm run desktop          # abre a janela
-npm run dist:desktop     # gera o instalador/portátil .exe com ícone
+npm run desktop
+npm run dist:desktop
 ```
 
-A janela abre o mesmo site servido por um servidor interno em `127.0.0.1` (arquivo `desktop/main.cjs`).
+O `dist:desktop` gera o instalador e a versão portátil em `dist/desktop`, já com o ícone do aplicativo.
 
-### Android
+Android: os ícones do APK já estão em `android/app/src/main/res/`; os comandos de empacotamento estão em `android/README.md`.
 
-A arquitetura é compatível com empacotamentos WebView (Capacitor/Cordova): todo o site usa caminhos relativos, sem servidor de aplicação, com `manifest.webmanifest` e service worker prontos para PWA (instalável pelo navegador do Android).
+Pipeline de preservação e testes: `_build/` (`crawl.mjs`, `build.mjs`, `test.mjs`). Para verificar o site no navegador: `npm test`.
 
-Os ícones do APK já estão gerados em `android/app/src/main/res/` (mipmaps + adaptive icon). Veja [android/README.md](android/README.md) para os comandos de empacotamento.
+# Ícones
 
-### Ícones
+O `.ico` do EXE, os mipmaps do APK e os ícones do PWA são gerados a partir de uma única imagem quadrada:
 
-O `.ico` do EXE (`build/icon.ico`, 16→256 px) e os ícones do APK/PWA saem de uma única imagem:
-
-```bash
+```
 npm run icons -- "caminho\icone.png"
 ```
 
-## Funcionalidades
+# Créditos
 
-- **Catálogo completo** com nome, descrição, categorias, capa 200×120 e identificador do jogo original.
-- **Home fiel** à estrutura do original: Jogos Recomendados, Nossos Jogos, Jogos em Destaque, Try Now, Jogos Novos e Jogos Populares.
-- **424 categorias** com a mesma hierarquia em 16 grupos (Ação, Aventura, Quebra-Cabeça, Meninas, Multiplayer…).
-- **Busca instantânea** sem diferenciar acentos nem maiúsculas, com filtro por categoria e destaque do termo.
-- **Favoritos** e **jogados recentemente**, salvos em `localStorage` (mesmas chaves do comportamento clássico do portal, isoladas por prefixo).
-- **Player** com botão “Jogar agora”, tela cheia (tecla <kbd>F</kbd>), reinício e foco de teclado no jogo.
-- **Tela de jogo** com curtidas reais (“% dos jogadores gostam”), categorias clicáveis, descrição completa preservada (incluindo “Como jogar” e “Controlos”) e jogos semelhantes.
-- **Layout responsivo**: 3 colunas no desktop, 2 no tablet, 1 no celular, com menu hambúrguer.
-- **PWA/offline**: páginas, catálogo e capas ficam em cache; o catálogo navega offline depois da primeira visita.
-- **Carregamento sob demanda**: as capas usam `loading="lazy"`, os dados são fatiados por categoria (`data/cat/*.json`) e o índice de busca só é baixado na página de busca.
+Portal original: O Jogos
 
-## Estrutura do projeto
+Provedores: Azerion / GameDistribution
 
-```
-index.html                       home
-jogo/<slug>/index.html           uma página por jogo (mesmos slugs do original)
-jogos/index.html                 todas as categorias
-jogos/<categoria>/index.html     uma página por categoria
-busca/ favoritos/ recentes/ sobre/
-assets/css/app.css               identidade visual (vermelho #d50000, azul #438afe, Dosis)
-assets/js/core.js                cabeçalho, rodapé, cartões, favoritos, histórico
-assets/js/home.js                seções da home
-assets/js/category.js            grade, ordenação e paginação das categorias
-assets/js/game.js                player, tela cheia e semelhantes
-assets/js/search.js              busca local
-assets/js/library.js             favoritos e recentes
-assets/fonts/                    Dosis e Open Sans (woff2, uso offline)
-assets/img/                      ícones e capas baixadas
-data/                            catálogo, busca e dados por categoria
-sw.js  manifest.webmanifest      PWA e cache offline
-_build/                          pipeline de coleta e geração
-tools/                           servidor local e download de capas
-desktop/                         shell opcional em Electron
-```
+Tipografia: Dosis e Open Sans
 
-## Pipeline de preservação
-
-```bash
-node _build/crawl.mjs sitemaps    # lê sitemap_games/sitemap_categories do original
-node _build/crawl.mjs taxonomy    # hierarquia de /todasascategorias (16 grupos)
-node _build/crawl.mjs games       # metadados de cada /jogo/<slug>
-node _build/crawl.mjs cats        # nomes e ordem de cada categoria
-node _build/crawl.mjs rankings    # ordem real de "populares" e "novos"
-node _build/build.mjs             # gera data/*.json e todas as páginas
-node tools/fetch-images.mjs       # baixa as capas para uso offline
-node _build/test.mjs              # testes de fumaça no navegador (CDP)
-```
-
-A coleta é respeitosa: requisições sequenciais com pausa, `robots.txt` respeitado, sem contornar autenticação, DRM, anúncios ou qualquer proteção de acesso.
-
-## O que foi preservado
-
-- **Identidade visual**: barra vermelha `#d50000`, títulos azuis `#438afe` em Dosis caixa-alta, cartões com capa 200×120 e cantos arredondados, coluna lateral de categorias relacionadas, rodapé em vermelho escuro.
-- **Organização do catálogo**: os mesmos nomes de categorias, a mesma hierarquia em grupos e a mesma ordem relativa dos jogos populares.
-- **Conteúdo editorial**: descrições em português, seções de instruções e controles, e o percentual de aprovação de cada jogo.
-- **URLs equivalentes**: `/jogo/<slug>/` e `/jogos/<categoria>/`, como no original.
-- **Arte dos jogos**: capas no formato original (200×120) baixadas do CDN do provedor e guardadas localmente.
-
-## O que não é redistribuído
-
-Os binários dos jogos **não** são copiados nem redistribuídos. Cada jogo é carregado do embed oficial do provedor (`html5.gamedistribution.com` ou do domínio do próprio desenvolvedor), com a mesma URL usada pelo site original. Isso mantém os jogos funcionando com seus anúncios e contratos de distribuição intactos — e respeita os direitos dos desenvolvedores.
-
-Jogos que deixaram de existir no provedor continuam catalogados, com a página preservada e um link para o registro original.
-
-## Compatibilidade
-
-| Plataforma | Status |
-|---|---|
-| Chrome / Edge / Brave (Windows, Linux, Android) | ✅ |
-| Firefox (Windows, Linux, Android) | ✅ |
-| Safari (macOS, iOS) | ✅ (tela cheia usa a API do Safari quando disponível) |
-| Electron (desktop) | ✅ |
-| WebView Android | ✅ (arquitetura estática e relativa) |
-
-## Testes
-
-`node _build/test.mjs` sobe um navegador headless via CDP e verifica na prática: cartões da home, favoritos gravados no `localStorage`, busca com destaque, ordenação A–Z, paginação, categorias relacionadas, player injetando o iframe do provedor, páginas de favoritos/recentes e ausência de rolagem horizontal no celular.
-
-## Créditos e aviso legal
-
-Projeto de preservação digital **sem fins comerciais**, sem afiliação com a Azerion, a GameDistribution ou os desenvolvedores dos jogos.
-
-- Marca, catálogo, textos e imagens originais: [ojogos.com.br](https://www.ojogos.com.br/) (Azerion / GameDistribution).
-- Cada jogo pertence ao seu respectivo autor/estúdio.
-- Tipografia: [Dosis](https://fonts.google.com/specimen/Dosis) e [Open Sans](https://fonts.google.com/specimen/Open+Sans), licença SIL Open Font License.
-
-Se algum detentor de direitos quiser remover conteúdo deste espelho, basta abrir uma issue.
+Este projeto é uma reconstrução independente, desenvolvida com o objetivo de preservar a memória e a experiência de um dos portais de jogos mais conhecidos do Brasil.
