@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurar jogos — O Jogos Reborn</title>
+<meta name="description" content="Procure entre 5767 jogos do catálogo do O Jogos por nome, categoria ou tema.">
+<meta name="theme-color" content="#d50000">
+<meta property="og:title" content="Procurar jogos — O Jogos Reborn">
+<meta property="og:description" content="Procure entre 5767 jogos do catálogo do O Jogos por nome, categoria ou tema.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="O Jogos Reborn">
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/dosis-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/app.css">
+
+</head>
+<body >
+<noscript>
+  <p style="background:#fff3cd;color:#664d03;margin:0;padding:10px 16px;font-family:sans-serif;font-size:13px">
+    O Jogos Reborn usa JavaScript para carregar o catálogo, a busca e os jogos. Ative o JavaScript para navegar pelas capas e páginas de jogo.
+  </p>
+</noscript>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header" data-header></header>
+<main class="page-shell" id="conteudo">
+
+<div class="search-hero">
+  <h1>Procurar jogos</h1>
+  <form class="search-box" role="search" data-search-form action="">
+    <input type="search" name="q" placeholder="Digite o nome do jogo..." aria-label="Procurar jogos" autocomplete="off">
+    <button class="btn" type="submit">Procurar</button>
+  </form>
+  <p class="muted" style="font-size:12.5px;margin-top:10px">5767 jogos no catálogo · busca sem acentos e sem diferenciar maiúsculas</p>
+</div>
+<div class="stack" style="margin-top:10px">
+  <div data-recent-searches></div>
+  <div data-filters></div>
+  <div class="row-between"><h2 style="font-size:18px;color:var(--heading)" class="visually-hidden">Resultados</h2><span class="toolbar__count" data-count></span></div>
+  <div data-results class="stack" style="gap:2px"></div>
+  <div data-empty hidden class="empty-state">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="46" height="46"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></div>
+    <h2>Nada encontrado para “<span data-empty-term></span>”</h2>
+    <p>Tente outra palavra, ou navegue pelas <a href="../jogos/">categorias</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="site-footer" data-footer></footer>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/search.js"></script>
+</body>
+</html>

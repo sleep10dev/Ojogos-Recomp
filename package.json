@@ -1,0 +1,19 @@
+{
+  "name": "ojogos-reborn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reconstrução e preservação do portal ojogos.com.br — catálogo, categorias e jogos HTML5 no navegador.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs 4181",
+    "build": "node _build/build.mjs",
+    "crawl": "node _build/crawl.mjs all",
+    "crawl:games": "node _build/crawl.mjs games",
+    "crawl:cats": "node _build/crawl.mjs cats",
+    "crawl:ranks": "node _build/crawl.mjs rankings",
+    "fetch:images": "node tools/fetch-images.mjs",
+    "desktop": "node desktop/main.cjs"
+  },
+  "keywords": ["jogos", "ojogos", "preservacao", "html5", "games"],
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+# dependências e caches de execução
+node_modules/
+dist/
+
+# cache do pipeline de coleta (páginas brutas, snapshots e temporários)
+_build/out/
+_build/tmp/
+_build/shots/
+_build/ref/
+
+# sistema
+.DS_Store
+Thumbs.db
