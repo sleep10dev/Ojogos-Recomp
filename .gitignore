@@ -8,6 +8,11 @@ _build/tmp/
 _build/shots/
 _build/ref/
 
+# artefatos de build do app Android
+android/build/
+android/app/src/main/assets/www/
+android/android-keys/
+
 # sistema
 .DS_Store
 Thumbs.db
