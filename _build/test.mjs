@@ -332,6 +332,25 @@ try {
   );
   check("mobile sem overflow", mobile.overflow);
   check("menu hambúrguer visível no mobile", mobile.burger !== "none");
+
+  await goto(page, `${BASE}/jogo/moto-x3m-3/`);
+  await waitFor(page, ".game-stage", 8000);
+  const mobileGame = await evaluate(
+    page,
+    `(() => {
+      const stage = document.querySelector('.game-stage').getBoundingClientRect();
+      return {
+        stage: Math.round(stage.width),
+        vw: window.innerWidth,
+        body: document.documentElement.scrollWidth,
+        panel: !!document.querySelector('.controls-panel'),
+        rail: getComputedStyle(document.querySelector('.game-rail')).flexDirection,
+      };
+    })()`
+  );
+  check("palco do jogo cabe na tela", mobileGame.stage <= mobileGame.vw, `${mobileGame.stage}/${mobileGame.vw}px`);
+  check("página de jogo sem overflow no mobile", mobileGame.body <= mobileGame.vw + 1, `${mobileGame.body}px`);
+  check("trilho horizontal no mobile", mobileGame.rail === "row", mobileGame.rail);
   await page.send("Emulation.clearDeviceMetricsOverride");
 
   /* --------------------------------------------------- erros de console */

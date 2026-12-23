@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = "sleep10dev/Ojogos-Recomp";
-const TAG = process.argv[2] || "v1.1.0";
+const TAG = process.argv[2] || "v1.1.1";
 const VERSION = TAG.replace(/^v/, "");
 
 /* ---------------------------------------------------------------- token */
@@ -72,6 +72,8 @@ const body = `O Jogos Reborn **${VERSION}** — espelho preservado do ojogos.com
 
 ## Correções
 
+- **Palco do jogo estourava a largura no celular** (634 px numa tela de 412 px): o quadro do jogo agora
+  respeita a viewport e o cabeçalho não extrapola em telas estreitas.
 - Botão de tela cheia não fazia nada no app (WebView sem \`WebChromeClient\` de tela cheia).
 - Links externos (rodapé, provedor) sequestravam a WebView e o site ficava sem como voltar.
 - Jogos podiam abrir sem foco de teclado; agora o app foca o jogo ao carregar e a cada toque nos controles.

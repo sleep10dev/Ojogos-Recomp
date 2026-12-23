@@ -96,13 +96,13 @@ O projeto tem como finalidade preservar a organização e a acessibilidade de um
 
 Os aplicativos prontos são publicados em Releases:
 
-Android: `OJogosReborn.apk` — **1.1.0** (Android 6.0+, site completo embutido e controles virtuais)
+Android: `OJogosReborn.apk` — **1.1.1** (Android 6.0+, site completo embutido e controles virtuais)
 
 Windows: `OJogosReborn-setup-1.0.0.exe` (instalador) e `OJogosReborn-portable-1.0.0.exe` (portátil) — da release 1.0.0
 
 Cada arquivo tem seu hash no `SHA256SUMS.txt` da mesma release.
 
-# Aplicativo Android (1.1.0)
+# Aplicativo Android (1.1.1)
 
 O APK leva o site inteiro dentro do aplicativo: catálogo, categorias e capas abrem mesmo sem internet,
 e cada jogo carrega do embed oficial do provedor.
