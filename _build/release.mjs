@@ -32,7 +32,7 @@ const desktopDir = path.join(ROOT, "dist", "desktop");
 const desktopFiles = fs.existsSync(desktopDir)
   ? fs
       .readdirSync(desktopDir)
-      .filter((f) => f.endsWith(".exe"))
+      .filter((f) => f.endsWith(".exe") && f.includes(VERSION))
       .map((f) => ({
         file: path.posix.join("dist", "desktop", f),
         label: /setup|instalador/i.test(f) ? "O Jogos Reborn — Windows (instalador)" : "O Jogos Reborn — Windows (portátil)",
