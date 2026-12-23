@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Teste de controles — O Jogos Reborn</title>
+<meta name="theme-color" content="#d50000">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; padding: 18px;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #e9edf5;
+    background: radial-gradient(circle at 50% 0%, #232a36, #10131a 70%);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  h1 { font-size: 19px; margin: 0; letter-spacing: .3px; }
+  p { margin: 0; font-size: 13px; color: #a8b0c0; line-height: 1.55; }
+  .panel { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 14px; background: rgba(255,255,255,.04); }
+  .title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8b95a8; margin-bottom: 8px; }
+  #live { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; align-items: center; font-size: 13px; }
+  .key { border: 1px solid rgba(255,255,255,.22); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; background: rgba(255,255,255,.06); }
+  .key.is-on { background: #438afe; border-color: #438afe; color: #fff; font-weight: 700; }
+  #last { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #cfd7e6; word-break: break-all; }
+  #history { margin: 0; padding-left: 18px; font-size: 12px; color: #b9c2d3; columns: 2; column-gap: 20px; }
+  #history li { margin: 2px 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: #7e8798; }
+  .foot { margin-top: auto; font-size: 11.5px; color: #7e8798; }
+</style>
+</head>
+<body>
+<h1>Teste de controles</h1>
+<p>Pressione as teclas do teclado — ou os botões virtuais, quando o app Android está aberto. Cada
+   tecla aparece aqui em <b>keydown</b> e sai em <b>keyup</b>; se ficar presa, o controle falhou.</p>
+
+<div class="panel">
+  <div class="title">Pressionadas agora</div>
+  <div id="live"><span class="muted">nenhuma tecla pressionada</span></div>
+</div>
+
+<div class="panel">
+  <div class="title">Último evento</div>
+  <div id="last" class="muted">aguardando…</div>
+</div>
+
+<div class="panel">
+  <div class="title">Histórico</div>
+  <ul id="history"><li class="muted">aguardando…</li></ul>
+</div>
+
+<p class="foot">O Jogos Reborn · página de verificação dos controles virtuais (direcional, A, B, X, Y).</p>
+
+<script>
+(function () {
+  const box = document.getElementById("live");
+  const last = document.getElementById("last");
+  const history = document.getElementById("history");
+  const pressed = new Set();
+  const seen = [];
+
+  const paint = () => {
+    box.innerHTML = [...pressed]
+      .map((k) => `<span class="key is-on">${k}</span>`)
+      .join("") || '<span class="muted">nenhuma tecla pressionada</span>';
+  };
+
+  const label = (e) => {
+    const code = e.code || "";
+    const key = e.key || "";
+    return key && key !== "Unidentified" ? `${key} (${code || e.keyCode})` : `${code || "keyCode " + e.keyCode}`;
+  };
+
+  const record = (dir, e) => {
+    const name = e.key || e.code || String(e.keyCode);
+    last.textContent = `${dir} · key=${e.key} · code=${e.code} · keyCode=${e.keyCode}`;
+    if (dir === "keydown" && e.repeat) return;
+    seen.unshift({ dir: dir === "keydown" ? "down" : "up", name, keyCode: e.keyCode });
+    history.innerHTML = seen
+      .slice(0, 12)
+      .map((s) => `<li><b>${s.dir}</b> · ${s.name} · ${s.keyCode}</li>`)
+      .join("");
+  };
+
+  window.addEventListener("keydown", (e) => {
+    e.preventDefault();
+    pressed.add(label(e));
+    record("keydown", e);
+    paint();
+  }, { capture: true });
+
+  window.addEventListener("keyup", (e) => {
+    pressed.delete(label(e));
+    record("keyup", e);
+    paint();
+  }, { capture: true });
+
+  window.addEventListener("blur", () => { pressed.clear(); paint(); });
+})();
+</script>
+</body>
+</html>

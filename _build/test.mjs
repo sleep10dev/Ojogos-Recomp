@@ -14,6 +14,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function launch() {
   const profile = path.join(ROOT, "_build", "tmp", "cdp-profile");
+  fs.rmSync(profile, { recursive: true, force: true });
   fs.mkdirSync(profile, { recursive: true });
   const proc = spawn(
     EDGE,
@@ -109,6 +110,7 @@ page.events.length = 0;
 try {
   /* ---------------------------------------------------------------- home */
   await goto(page, `${BASE}/`);
+  await waitFor(page, ".tile", 15000);
   await evaluate(page, "localStorage.clear(); sessionStorage.clear(); true");
   await evaluate(page, "window.scrollTo(0,0)");
   await evaluate(page, `(async () => {
@@ -223,6 +225,80 @@ try {
     })()`
   );
   check("player insere o iframe do provedor", played.hasFrame, played.src);
+
+  /* -------------------------------------------------- perfil de controles */
+  const classified = await evaluate(
+    page,
+    `(() => {
+      const g = (name, cats) => OJControls.classify({ name, cats: (cats || []).map(slug => ({ slug })) });
+      return {
+        moto: g('Moto X3M 5', ['corrida', 'jogos-de-moto']).input,
+        plataforma: g('Super Ninja Run', ['plataforma']).input,
+        mahjong: g('Mahjong Clássico', ['mahjong']).input,
+        vestir: g('Vestir a Princesa', ['vestir', 'jogos_de_vestir_acessorios']).input,
+        futebol: g('Futebol de Rua', ['jogos-de-futebol']).input,
+        presets: [g('Moto X3M 5', ['corrida']).preset, g('Mahjong Clássico', ['mahjong']).preset],
+        panel: !!document.querySelector('.controls-panel'),
+        panelTitle: document.querySelector('.controls-panel h3')?.textContent || '',
+      };
+    })()`
+  );
+  check("cartão de controles renderizado", classified.panel, classified.panelTitle);
+  check("classificação: corrida → teclado", classified.moto === "keyboard", classified.moto);
+  check("classificação: plataforma → teclado", classified.plataforma === "keyboard", classified.plataforma);
+  check("classificação: mahjong → toque", classified.mahjong === "touch", classified.mahjong);
+  check("classificação: vestir → toque", classified.vestir === "touch", classified.vestir);
+  check("classificação: futebol → teclado", classified.futebol === "keyboard", classified.futebol);
+  check("presets sugeridos", classified.presets[0] === "arrows" && classified.presets[1] === "none", classified.presets.join("/"));
+
+  /* -------------------------------------- app Android (bridge OJNative) */
+  const stub = await page.send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `window.OJNative = { _c: null,
+      play(u, s, n, p) { window.OJNative._c = { url: u, slug: s, name: n, preset: p }; },
+      exit() {}, restart() { window.OJNative._r = true; }, pad() { window.OJNative._p = true; },
+      isApp() { return true; }, version() { return '1.1.0'; } };`,
+  });
+  await goto(page, `${BASE}/jogo/mahjongcon/`);
+  const bridge = await evaluate(
+    page,
+    `(() => {
+      document.querySelector('[data-play]').click();
+      const c = window.OJNative._c || {};
+      document.querySelector('[data-open-pad]')?.click();
+      return {
+        called: !!window.OJNative._c,
+        slug: c.slug, preset: c.preset, url: (c.url || '').slice(0, 34),
+        iframe: !!document.querySelector('[data-stage] iframe'),
+        nativeClass: document.querySelector('[data-stage]').classList.contains('is-native'),
+        pad: !!window.OJNative._p,
+        rail: !!document.querySelector('.game-rail .rail-btn[aria-label="Controles virtuais"]'),
+        panelButton: !!document.querySelector('[data-open-pad]'),
+      };
+    })()`
+  );
+  check("app: Jogar agora usa a bridge nativa", bridge.called && bridge.slug === "mahjongcon", bridge.url);
+  check("app: preset enviado ao app", typeof bridge.preset === "string" && bridge.preset.length > 0, bridge.preset);
+  check("app: nenhum iframe na camada nativa", !bridge.iframe && bridge.nativeClass);
+  check("app: botão de controles abre o painel", bridge.pad && bridge.panelButton);
+  await page.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: stub.identifier });
+
+  /* -------------------------------------------------- autoteste de teclas */
+  await goto(page, `${BASE}/player/selftest.html`);
+  await waitFor(page, "#last");
+  for (const [key, code, vk] of [["ArrowLeft", "ArrowLeft", 37], [" ", "Space", 32]]) {
+    await page.send("Input.dispatchKeyEvent", { type: "keyDown", key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+    await page.send("Input.dispatchKeyEvent", { type: "keyUp", key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk });
+    await sleep(60);
+  }
+  const selftest = await evaluate(
+    page,
+    `(() => ({
+      last: document.getElementById('last').textContent,
+      rows: document.querySelectorAll('#history li').length,
+      down: (document.getElementById('history').textContent.match(/down/g) || []).length,
+    }))()`
+  );
+  check("autoteste registra keydown e keyup", /keyup/.test(selftest.last) && selftest.down >= 2, selftest.last.slice(0, 60));
 
   /* ------------------------------------------------------- favoritos/recentes */
   await goto(page, `${BASE}/favoritos/`);

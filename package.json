@@ -1,6 +1,6 @@
 {
   "name": "ojogos-reborn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Reconstrução e preservação do portal ojogos.com.br — catálogo, categorias e jogos HTML5 no navegador.",
   "type": "module",
@@ -17,7 +17,8 @@
     "desktop": "node desktop/main.cjs",
     "dist:desktop": "electron-builder --win --config electron-builder.yml",
     "pack:android": "npx cap sync android",
-    "test": "node _build/test.mjs"
+    "test": "node _build/test.mjs",
+    "test:keys": "node _build/test-key-routing.mjs"
   },
   "keywords": [
     "jogos",

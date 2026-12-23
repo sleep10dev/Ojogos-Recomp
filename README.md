@@ -96,11 +96,29 @@ O projeto tem como finalidade preservar a organização e a acessibilidade de um
 
 Os aplicativos prontos são publicados em Releases:
 
-Android: OJogosReborn.apk (Android 6.0+, site completo embutido)
+Android: `OJogosReborn.apk` — **1.1.0** (Android 6.0+, site completo embutido e controles virtuais)
 
-Windows: OJogosReborn-setup-1.0.0.exe (instalador) e OJogosReborn-portable-1.0.0.exe (portátil)
+Windows: `OJogosReborn-setup-1.0.0.exe` (instalador) e `OJogosReborn-portable-1.0.0.exe` (portátil) — da release 1.0.0
 
-Cada arquivo tem seu hash no SHA256SUMS.txt da mesma release.
+Cada arquivo tem seu hash no `SHA256SUMS.txt` da mesma release.
+
+# Aplicativo Android (1.1.0)
+
+O APK leva o site inteiro dentro do aplicativo: catálogo, categorias e capas abrem mesmo sem internet,
+e cada jogo carrega do embed oficial do provedor.
+
+- **Controles virtuais nativos.** Como o jogo roda em um iframe de outra origem, o app injeta `KeyEvent`
+  do sistema na WebView do jogo (`dispatchKeyEvent`), o mesmo caminho de um teclado físico — o jogo recebe
+  `keydown` e `keyup` reais.
+- **Direcional multitouch** (setas ou WASD) e botões **A** (Espaço), **B** (Enter), **X** (Z) e **Y** (Shift),
+  com troca de direção arrastando o dedo.
+- **Layout automático por jogo** (`assets/js/controls-map.js`): jogos de corrida, plataforma, tiro e ação abrem
+  com setas + ação; mahjong, 2048, cartas e jogos de meninas abrem sem controles sobre a tela. A escolha pode
+  ser trocada no ⚙ e fica salva por jogo.
+- **Tela cheia de verdade**, orientação livre, tela sempre ligada e botão de recarregar/abrir no navegador.
+- **Teste de controles** embutido: `/player/selftest.html` mostra cada tecla pressionada.
+
+Classificação do catálogo feita pelo próprio projeto: 2.089 jogos de teclado, 881 mistos e 2.797 de toque.
 
 # Como executar
 
@@ -118,9 +136,11 @@ npm run dist:desktop
 
 O `dist:desktop` gera o instalador e a versão portátil em `dist/desktop`, já com o ícone do aplicativo.
 
-Android: os ícones do APK já estão em `android/app/src/main/res/`; os comandos de empacotamento estão em `android/README.md`.
+Android: `bash tools/build-android.sh` gera `dist/OJogosReborn.apk` (aapt2 + javac + d8 + apksigner).
+O funcionamento dos controles virtuais e a bridge `OJNative` estão em `android/README.md`.
 
 Pipeline de preservação e testes: `_build/` (`crawl.mjs`, `build.mjs`, `test.mjs`). Para verificar o site no navegador: `npm test`.
+Para verificar o mecanismo dos controles (teclas do sistema chegando a um iframe de outra origem): `node _build/test-key-routing.mjs`.
 
 # Ícones
 

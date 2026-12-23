@@ -622,3 +622,51 @@ h1, h2, h3, h4 { font-family: var(--font-title); margin: 0; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ------------------------------------------------------ toque e Android */
+
+/* Toque: sem atraso de 300 ms, sem realce azul e sem seleção acidental. */
+a, button, .tile, .chip, .rail-btn, .stage-btn, .play-btn, .pager button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile, .game-rail, .cat-card, .spotlight, .poster-note, .controls-panel kbd {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Barra de rolagem invisível, mas com rolagem preservada. */
+.page-shell, .main-nav__list, .game-rail { scrollbar-width: thin; }
+
+/* Área segura (entalhe/notch) quando a página roda em tela cheia. */
+@supports (padding: env(safe-area-inset-left)) {
+  .page-shell {
+    padding-left: max(var(--safe-x, 10px), env(safe-area-inset-left));
+    padding-right: max(var(--safe-x, 10px), env(safe-area-inset-right));
+  }
+  .game-rail { margin-bottom: env(safe-area-inset-bottom); }
+  .toast-stack { bottom: max(18px, env(safe-area-inset-bottom)); }
+}
+
+/* App Android: o jogo abre em camada própria, com controles virtuais. */
+.game-stage.is-native .game-stage__cta { gap: 10px; }
+.game-stage.is-native .play-btn { opacity: 0.6; pointer-events: none; }
+
+.controls-panel__keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.controls-panel .chip { margin-top: 2px; }
+
+/* Celular: palco mais alto e botão de tela cheia mais confortável. */
+@media (max-width: 900px) {
+  .game-stage { aspect-ratio: 4 / 3; min-height: 52vh; }
+  .game-stage:fullscreen { aspect-ratio: auto; min-height: 0; }
+  .stage-btn { width: 42px; height: 42px; }
+  .stage-btn svg { width: 20px; height: 20px; }
+  .rail-btn { width: 52px; height: 46px; }
+  .poster-note { font-size: 11.5px; }
+}
+
+/* Celular na horizontal: o jogo ocupa a altura toda, sem barra no caminho. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .game-stage { aspect-ratio: auto; height: calc(100vh - 24px); min-height: 0; }
+  .game-page { grid-template-columns: 46px minmax(0, 1fr); }
+  .game-meta { margin-top: 10px; }
+}

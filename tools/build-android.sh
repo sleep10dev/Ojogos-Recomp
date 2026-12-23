@@ -23,7 +23,7 @@ WWW="$HERE/app/src/main/assets/www"
 mkdir -p "$WWW"
 # robocopy lida melhor com muitos arquivos no Windows (e não falha em diretórios grandes)
 WWW_WIN="$(cygpath -w "$WWW")"
-ITEMS="index.html 404.html manifest.webmanifest sw.js robots.txt jogo jogos busca favoritos recentes sobre assets data"
+ITEMS="index.html 404.html manifest.webmanifest sw.js robots.txt jogo jogos busca favoritos recentes sobre assets data player"
 for item in $ITEMS; do
   if [ -d "$ROOT/$item" ]; then
     robocopy.exe "$(cygpath -w "$ROOT/$item")" "$WWW_WIN\\$item" /MIR /NFL /NDL /NJH /NJS /NP >/dev/null || [ $? -le 7 ] || true

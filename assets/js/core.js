@@ -7,6 +7,9 @@ const OJ = (() => {
     return el.dataset.root || "/";
   })();
 
+  /** true quando a página roda dentro do app Android (bridge OJNative). */
+  const isApp = () => typeof window.OJNative !== "undefined";
+
   const LS = {
     favorites: "ojogos:favorites",
     recent: "ojogos:recent",
@@ -462,7 +465,8 @@ const OJ = (() => {
   document.addEventListener("DOMContentLoaded", () => {
     renderHeader(document.body.dataset.cat || "");
     renderFooter();
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    // O app serve o site de assets (origem não segura), onde o service worker não registra.
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !isApp()) {
       navigator.serviceWorker.register(`${ROOT}sw.js`, { scope: ROOT }).catch(() => {});
     }
   });
@@ -496,5 +500,6 @@ const OJ = (() => {
     applyTheme,
     brandMark,
     shortName,
+    isApp,
   };
 })();
